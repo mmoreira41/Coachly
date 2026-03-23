@@ -4,6 +4,27 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─── Coachly design tokens ──────────────────────────────────────────────── */
+@theme {
+  --color-bg:            #E8E9E0;
+  --color-surface:       #F5F5EE;
+  --color-surface-muted: #D5D5C8;
+  --color-surface-dark:  #192830;
+  --color-white:         #FFFFFF;
+  --color-text-primary:  #192830;
+  --color-text-body:     #2F3136;
+  --color-text-muted:    #6B7280;
+  --color-text-inverted: #F5F5EE;
+  --color-accent:        #2D5A4F;
+  --color-border:        #C8C9C0;
+  --color-border-dark:   #393E28;
+  --color-success:       #1A7A5E;
+  --color-danger:        #C53030;
+  --color-warning:       #B45309;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/* ─── shadcn/ui theme mappings (Tailwind v4 inline theme) ────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -25,10 +46,8 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
-  --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -48,6 +67,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ─── shadcn/ui semantic variables (light mode) ──────────────────────────── */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -81,8 +101,22 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* Coachly semantic variables */
+  --color-bg:            #E8E9E0;
+  --color-surface:       #F5F5EE;
+  --color-surface-muted: #D5D5C8;
+  --color-accent:        #2D5A4F;
+  --color-border:        #C8C9C0;
+  --color-text-primary:  #192830;
+  --color-text-body:     #2F3136;
+  --color-text-muted:    #6B7280;
+  --color-success:       #1A7A5E;
+  --color-danger:        #C53030;
+  --color-warning:       #B45309;
 }
 
+/* ─── shadcn/ui semantic variables (dark mode) ───────────────────────────── */
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
@@ -117,6 +151,7 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ─── shadcn/ui base layer ───────────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -128,3 +163,26 @@
     @apply font-sans;
   }
 }
+
+/* ─── Coachly base styles ────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
