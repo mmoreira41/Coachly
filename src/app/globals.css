@@ -21,7 +21,8 @@
   --color-success:       #1A7A5E;
   --color-danger:        #C53030;
   --color-warning:       #B45309;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
 }
 
 /* ─── shadcn/ui theme mappings (Tailwind v4 inline theme) ────────────────── */
@@ -69,30 +70,30 @@
 
 /* ─── shadcn/ui semantic variables (light mode) ──────────────────────────── */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: #E8E9E0;
+  --foreground: #2F3136;
+  --card: #FFFFFF;
+  --card-foreground: #2F3136;
+  --popover: #FFFFFF;
+  --popover-foreground: #192830;
+  --primary: #192830;
+  --primary-foreground: #F5F5EE;
+  --secondary: #F5F5EE;
+  --secondary-foreground: #192830;
+  --muted: #D5D5C8;
+  --muted-foreground: #6B7280;
+  --accent: #2D5A4F;
+  --accent-foreground: #F5F5EE;
+  --destructive: #C53030;
+  --border: #C8C9C0;
+  --input: #C8C9C0;
+  --ring: #2D5A4F;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -106,11 +107,15 @@
   --color-bg:            #E8E9E0;
   --color-surface:       #F5F5EE;
   --color-surface-muted: #D5D5C8;
+  --color-surface-dark:  #192830;
+  --color-white:         #FFFFFF;
   --color-accent:        #2D5A4F;
   --color-border:        #C8C9C0;
+  --color-border-dark:   #393E28;
   --color-text-primary:  #192830;
   --color-text-body:     #2F3136;
   --color-text-muted:    #6B7280;
+  --color-text-inverted: #F5F5EE;
   --color-success:       #1A7A5E;
   --color-danger:        #C53030;
   --color-warning:       #B45309;
@@ -158,23 +163,13 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.6;
   }
   html {
     @apply font-sans;
+    -webkit-font-smoothing: antialiased;
   }
-}
-
-/* ─── Coachly base styles ────────────────────────────────────────────────── */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { -webkit-font-smoothing: antialiased; }
-
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background-color: var(--color-bg);
-  color: var(--color-text-body);
-  font-size: 16px;
-  line-height: 1.6;
 }
 
 :focus-visible {

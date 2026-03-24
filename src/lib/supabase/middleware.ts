@@ -30,7 +30,7 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   // Redirect unauthenticated users away from protected routes
-  const protectedPaths = ['/alunos', '/treinos', '/evolucao', '/financeiro', '/dashboard']
+  const protectedPaths = ['/alunos', '/treinos', '/evolucao', '/financeiro', '/dashboard', '/onboarding']
   const isProtected = protectedPaths.some((path) =>
     request.nextUrl.pathname.startsWith(path)
   )

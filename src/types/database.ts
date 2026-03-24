@@ -17,7 +17,7 @@ export interface Database {
           avatar_url: string | null
           specialty: string | null
           whatsapp: string | null
-          plan: string
+          plan: 'free' | 'pro' | 'elite'
           created_at: string
           onboarding_complete: boolean
         }
@@ -28,7 +28,7 @@ export interface Database {
           avatar_url?: string | null
           specialty?: string | null
           whatsapp?: string | null
-          plan?: string
+          plan?: 'free' | 'pro' | 'elite'
           onboarding_complete?: boolean
         }
         Update: {
@@ -37,7 +37,7 @@ export interface Database {
           avatar_url?: string | null
           specialty?: string | null
           whatsapp?: string | null
-          plan?: string
+          plan?: 'free' | 'pro' | 'elite'
           onboarding_complete?: boolean
         }
       }
@@ -51,7 +51,7 @@ export interface Database {
           avatar_url: string | null
           goal: string | null
           access_token: string
-          status: string
+          status: 'active' | 'inactive'
           created_at: string
         }
         Insert: {
@@ -60,7 +60,7 @@ export interface Database {
           email?: string | null
           phone?: string | null
           goal?: string | null
-          status?: string
+          status?: 'active' | 'inactive'
         }
         Update: {
           full_name?: string
@@ -68,7 +68,7 @@ export interface Database {
           phone?: string | null
           avatar_url?: string | null
           goal?: string | null
-          status?: string
+          status?: 'active' | 'inactive'
         }
       }
     }

@@ -18,7 +18,14 @@ export async function createClient() {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options)
             )
-          } catch {}
+          } catch (e) {
+            if (process.env.NODE_ENV === 'development') {
+              console.error(
+                '[supabase] Falha ao gravar cookies de sessão (ver terminal do servidor):',
+                e
+              )
+            }
+          }
         },
       },
     }
